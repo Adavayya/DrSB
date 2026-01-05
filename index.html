@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Shiddappa Bhoomannavar - B.Ed Professor & Educational Researcher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700;900&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2E5266;
+            --secondary: #D88C34;
+            --accent: #E63946;
+            --dark: #1B263B;
+            --light: #F8F9FA;
+            --cream: #FAF3E0;
+            --teal: #17BEBB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Ensure no horizontal scroll on mobile */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* Touch-friendly tap targets for mobile */
+        a, button, .btn, .video-card, .feature-card {
+            -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+            touch-action: manipulation;
+        }
+
+        /* Improve scrolling on iOS */
+        * {
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Animated Background */
+        .bg-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-decoration::before,
+        .bg-decoration::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.05;
+        }
+
+        .bg-decoration::before {
+            width: 600px;
+            height: 600px;
+            background: var(--secondary);
+            top: -200px;
+            right: -200px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .bg-decoration::after {
+            width: 500px;
+            height: 500px;
+            background: var(--teal);
+            bottom: -150px;
+            left: -150px;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(50px, -50px) rotate(120deg); }
+            66% { transform: translate(-30px, 30px) rotate(240deg); }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e3a4a 100%);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: white;
+            box-shadow: 0 4px 15px rgba(216, 140, 52, 0.3);
+        }
+
+        .logo-text {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .mobile-menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translateY(10px);
+        }
+
+        .mobile-menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translateY(-10px);
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 72px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 72px);
+                background: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding: 3rem 0;
+                gap: 2rem;
+                transition: left 0.3s ease;
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                width: 80%;
+                text-align: center;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 1rem;
+                font-size: 1.1rem;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--teal), #14a3a0);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(23, 190, 187, 0.3);
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-content h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            letter-spacing: -2px;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .hero-content h1 .highlight {
+            background: linear-gradient(135deg, var(--secondary), #f4a952);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-weight: 600;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 1.2s both;
+        }
+
+        .btn {
+            padding: 1.1rem 2.8rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 0.5px;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #c92a36);
+            color: white;
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(230, 57, 70, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 3px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .image-frame {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+            transform: rotate(3deg);
+            transition: transform 0.5s ease;
+        }
+
+        .image-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .stats-badge {
+            position: absolute;
+            background: white;
+            padding: 1.8rem 2.2rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            animation: floatBadge 3s ease-in-out infinite;
+        }
+
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .stats-badge.top {
+            top: 30px;
+            left: -30px;
+            animation-delay: 0s;
+        }
+
+        .stats-badge.bottom {
+            bottom: 30px;
+            right: -30px;
+            animation-delay: 1s;
+        }
+
+        .stats-badge h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+
+        .stats-badge p {
+            color: #666;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* Features Section */
+        .features {
+            background: var(--cream);
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .features-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 3rem 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--teal));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--secondary), #f4a952);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 25px rgba(216, 140, 52, 0.3);
+        }
+
+        .feature-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* About Section */
+        .about {
+            max-width: 1400px;
+            margin: 8rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-frame {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+        }
+
+        .about-image-frame img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .quote-badge {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            background: var(--accent);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            max-width: 350px;
+            box-shadow: 0 20px 60px rgba(230, 57, 70, 0.3);
+        }
+
+        .quote-badge p {
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .quote-badge .author {
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        .about-content h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+        }
+
+        .about-content p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 1.8rem;
+        }
+
+        .expertise-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .expertise-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 15px;
+            border-left: 4px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .expertise-item:hover {
+            transform: translateX(10px);
+            background: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .expertise-item span {
+            font-size: 1.5rem;
+        }
+
+        .expertise-item p {
+            font-weight: 600;
+            color: var(--dark);
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        /* YouTube Section */
+        .youtube-section {
+            background: linear-gradient(135deg, var(--primary), #1e3a4a);
+            padding: 8rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .youtube-section::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            top: -200px;
+            right: -100px;
+        }
+
+        .youtube-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .youtube-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 5rem;
+        }
+
+        .youtube-header h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3.8rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .youtube-header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--secondary), var(--teal));
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover .play-overlay {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .play-button {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover .play-button {
+            transform: scale(1.15);
+            background: var(--accent);
+        }
+
+        .play-button::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 20px solid var(--primary);
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            margin-left: 5px;
+        }
+
+        .video-card:hover .play-button::after {
+            border-left-color: white;
+        }
+
+        .video-info {
+            padding: 2rem;
+        }
+
+        .video-category {
+            display: inline-block;
+            background: var(--cream);
+            color: var(--secondary);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .video-info h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .video-info p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .video-stats {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 1rem;
+            border-top: 2px solid var(--light);
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            max-width: 1400px;
+            margin: 8rem auto;
+            padding: 0 2rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 3rem 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-size: 8rem;
+            font-family: 'Crimson Pro', serif;
+            color: var(--secondary);
+            opacity: 0.2;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .author-info h4 {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.05rem;
+        }
+
+        .author-info p {
+            color: #999;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--cream);
+            padding: 8rem 2rem;
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-container h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3.8rem;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-container p {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .social-link {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #1e3a4a);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(46, 82, 102, 0.3);
+        }
+
+        .social-link:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(46, 82, 102, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 1rem;
+        }
+
+        /* Responsive Design - Enhanced for All Devices */
+        
+        /* Large Tablets and Small Laptops (1024px - 1280px) */
+        @media (max-width: 1280px) {
+            .hero {
+                gap: 4rem;
+                padding: 5rem 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 4rem;
+            }
+        }
+
+        /* Tablets (768px - 1024px) */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                padding: 4rem 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+                margin: 6rem auto;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .videos-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2.5rem;
+            }
+
+            nav {
+                padding: 0 1.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 3rem;
+            }
+        }
+
+        /* Mobile Landscape & Small Tablets (600px - 768px) */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 3rem 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+                letter-spacing: -1px;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero-tag {
+                font-size: 0.8rem;
+                padding: 0.5rem 1.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+
+            .section-title p {
+                font-size: 1rem;
+            }
+
+            .features-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .videos-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .stats-badge {
+                position: static;
+                margin: 1rem 0.5rem;
+                display: inline-block;
+            }
+
+            .quote-badge {
+                position: static;
+                margin-top: 2rem;
+                max-width: 100%;
+            }
+
+            .expertise-list {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .about {
+                margin: 4rem auto;
+            }
+
+            .about-content h2 {
+                font-size: 2.8rem;
+            }
+
+            .youtube-header h2 {
+                font-size: 3rem;
+            }
+
+            .contact-container h2 {
+                font-size: 3rem;
+            }
+
+            .image-frame img,
+            .about-image-frame img {
+                height: 400px;
+            }
+
+            .btn {
+                padding: 1rem 2rem;
+                font-size: 0.95rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .cta-buttons .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Mobile Portrait (320px - 600px) */
+        @media (max-width: 600px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .hero-description {
+                font-size: 0.95rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .about-content h2,
+            .youtube-header h2,
+            .contact-container h2 {
+                font-size: 2.2rem;
+            }
+
+            .feature-card,
+            .testimonial-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .feature-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+            }
+
+            .stats-badge h3 {
+                font-size: 2rem;
+            }
+
+            .stats-badge p {
+                font-size: 0.85rem;
+            }
+
+            nav {
+                padding: 0 1rem;
+            }
+
+            .logo-text {
+                font-size: 1.2rem;
+            }
+
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+
+            .features,
+            .youtube-section,
+            .contact {
+                padding: 4rem 1rem;
+            }
+
+            .about,
+            .testimonials {
+                padding: 0 1rem;
+                margin: 4rem auto;
+            }
+
+            .video-info h3 {
+                font-size: 1.2rem;
+            }
+
+            .video-info p {
+                font-size: 0.95rem;
+            }
+
+            .social-links {
+                gap: 1.5rem;
+            }
+
+            .social-link {
+                width: 55px;
+                height: 55px;
+                font-size: 1.4rem;
+            }
+
+            .image-frame img,
+            .about-image-frame img {
+                height: 350px;
+            }
+
+            .video-thumbnail {
+                height: 200px;
+            }
+        }
+
+        /* Extra Small Devices (< 400px) */
+        @media (max-width: 400px) {
+            .hero-content h1 {
+                font-size: 1.9rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .feature-card h3,
+            .video-info h3 {
+                font-size: 1.2rem;
+            }
+
+            .btn {
+                padding: 0.9rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .image-frame img,
+            .about-image-frame img {
+                height: 300px;
+            }
+        }
+
+        /* Landscape Orientation Fixes for Mobile */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero {
+                padding: 2rem 1.5rem;
+            }
+
+            .image-frame img,
+            .about-image-frame img {
+                height: 300px;
+            }
+
+            .stats-badge {
+                padding: 1rem 1.5rem;
+            }
+
+            .stats-badge h3 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Scroll Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-decoration"></div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <div class="logo-text">Dr.SB</div>
+            </div>
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#expertise">Expertise</a></li>
+                <li><a href="#videos">Videos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-tag">🎓 Educational Expert & Researcher</div>
+            <h1>
+                Dr. Shiddappa<br>
+                <span class="highlight">Bhoomannavar</span>
+            </h1>
+            <p class="hero-subtitle">Ph.D., B.Ed Professor, Motivational Speaker & ICT Educator</p>
+            <p class="hero-description">
+                Empowering educators and students through innovative teaching methodologies, 
+                research-driven pedagogy, and transformative educational workshops. Dedicated 
+                to advancing the field of education and inspiring the next generation of teachers.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://www.youtube.com/@dr.shiddappabhoomannavar1711" target="_blank" class="btn btn-primary">
+                    📺 Visit YouTube Channel
+                </a>
+                <a href="#videos" class="btn btn-secondary">Explore Content</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="image-frame">
+                <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=800&h=600&fit=crop" alt="Teacher in classroom with students">
+            </div>
+            <div class="stats-badge top">
+                <h3>25+</h3>
+                <p>Years Teaching</p>
+            </div>
+            <div class="stats-badge bottom">
+                <h3>1000+</h3>
+                <p>Students Trained</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features scroll-reveal" id="expertise">
+        <div class="features-container">
+            <div class="section-title">
+                <h2>Areas of Expertise</h2>
+                <p>Comprehensive educational services and specialized knowledge domains</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>B.Ed Training</h3>
+                    <p>Comprehensive Bachelor of Education programs focusing on modern teaching methodologies, 
+                    classroom management, and pedagogical excellence for aspiring educators.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>Motivational Speaking</h3>
+                    <p>Inspiring seminars and workshops designed to motivate students and teachers, 
+                    fostering personal growth, professional development, and educational excellence.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔬</div>
+                    <h3>Educational Research</h3>
+                    <p>Published research in prestigious journals, contributing to the advancement of 
+                    educational theories, innovative teaching practices, and academic scholarship.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💻</div>
+                    <h3>ICT in Education</h3>
+                    <p>Integration of Information and Communication Technology in modern classrooms, 
+                    mobile apps for learning, and digital tools for enhanced educational experiences.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Workshop Facilitation</h3>
+                    <p>Conducting engaging workshops, seminars, and training sessions on various 
+                    educational topics, teaching methodologies, and professional development.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📖</div>
+                    <h3>Curriculum Development</h3>
+                    <p>Expert guidance in designing effective curricula, lesson planning, assessment 
+                    strategies, and educational program development for diverse learning environments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about scroll-reveal" id="about">
+        <div class="about-image">
+            <div class="about-image-frame">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=600&fit=crop" alt="Students learning together">
+            </div>
+            <div class="quote-badge">
+                <p>"Education is not the filling of a pail, but the lighting of a fire. Let us ignite minds together."</p>
+                <p class="author">— Dr. Shiddappa Bhoomannavar</p>
+            </div>
+        </div>
+        <div class="about-content">
+            <h2>Passionate Educator & Scholar</h2>
+            <p>
+                Dr. Shiddappa Bhoomannavar is a distinguished educator with a Ph.D. in Education, 
+                specializing in B.Ed training and educational innovation. With over 25 years of 
+                experience in academia, he has dedicated his career to transforming teaching practices 
+                and inspiring educational excellence.
+            </p>
+            <p>
+                As a published researcher in Shikshan Soudha and other educational journals, 
+                Dr. Bhoomannavar actively contributes to the advancement of pedagogical knowledge. 
+                His work focuses on integrating ICT in education, developing innovative teaching 
+                methodologies, and fostering a research-oriented mindset among educators.
+            </p>
+            <p>
+                Through his YouTube channel and numerous workshops, he reaches thousands of 
+                educators and students, providing valuable insights, motivation, and practical 
+                guidance for academic and professional success.
+            </p>
+
+            <div class="expertise-list">
+                <div class="expertise-item">
+                    <span>✅</span>
+                    <p>Ph.D. in Education</p>
+                </div>
+                <div class="expertise-item">
+                    <span>✅</span>
+                    <p>B.Ed Specialist</p>
+                </div>
+                <div class="expertise-item">
+                    <span>✅</span>
+                    <p>Published Researcher</p>
+                </div>
+                <div class="expertise-item">
+                    <span>✅</span>
+                    <p>ICT Educator</p>
+                </div>
+                <div class="expertise-item">
+                    <span>✅</span>
+                    <p>Workshop Facilitator</p>
+                </div>
+                <div class="expertise-item">
+                    <span>✅</span>
+                    <p>Motivational Speaker</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- YouTube Section -->
+    <section class="youtube-section scroll-reveal" id="videos">
+        <div class="youtube-container">
+            <div class="youtube-header">
+                <h2>Educational Content Library</h2>
+                <p>Explore comprehensive video lectures, tutorials, and educational insights</p>
+            </div>
+            <div class="videos-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=250&fit=crop" alt="Teaching">
+                        <div class="play-overlay">
+                            <div class="play-button"></div>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-category">B.Ed Concepts</span>
+                        <h3>Teaching Methodologies & Pedagogy</h3>
+                        <p>Comprehensive lectures on modern teaching methods, classroom strategies, and effective pedagogical approaches for B.Ed students.</p>
+                        <div class="video-stats">
+                            <span>📚 Educational Series</span>
+                            <span>⏱️ 25 min</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=400&h=250&fit=crop" alt="Technology in Education">
+                        <div class="play-overlay">
+                            <div class="play-button"></div>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-category">ICT Integration</span>
+                        <h3>Technology in Modern Classrooms</h3>
+                        <p>Learn how to effectively integrate ICT tools, mobile apps, and digital resources to enhance teaching and learning experiences.</p>
+                        <div class="video-stats">
+                            <span>💻 Tech Series</span>
+                            <span>⏱️ 20 min</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=400&h=250&fit=crop" alt="Motivation">
+                        <div class="play-overlay">
+                            <div class="play-button"></div>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-category">Motivation</span>
+                        <h3>Inspirational Talks for Educators</h3>
+                        <p>Motivational sessions designed to inspire teachers and students to achieve excellence and overcome educational challenges.</p>
+                        <div class="video-stats">
+                            <span>💡 Motivation</span>
+                            <span>⏱️ 18 min</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&h=250&fit=crop" alt="Research">
+                        <div class="play-overlay">
+                            <div class="play-button"></div>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-category">Research</span>
+                        <h3>Educational Research Methodologies</h3>
+                        <p>Guidance on conducting educational research, writing research papers, and contributing to academic scholarship.</p>
+                        <div class="video-stats">
+                            <span>🔬 Research</span>
+                            <span>⏱️ 30 min</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=250&fit=crop" alt="Workshop">
+                        <div class="play-overlay">
+                            <div class="play-button"></div>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-category">Workshop Highlights</span>
+                        <h3>Teacher Training Workshops</h3>
+                        <p>Recordings and highlights from professional development workshops, seminars, and training programs for educators.</p>
+                        <div class="video-stats">
+                            <span>🏆 Workshops</span>
+                            <span>⏱️ 40 min</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&h=250&fit=crop" alt="Study">
+                        <div class="play-overlay">
+                            <div class="play-button"></div>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-category">Exam Prep</span>
+                        <h3>B.Ed Exam Preparation & Tips</h3>
+                        <p>Strategic guidance for B.Ed examinations, study techniques, answer writing skills, and success strategies for students.</p>
+                        <div class="video-stats">
+                            <span>📝 Exam Series</span>
+                            <span>⏱️ 22 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials scroll-reveal">
+        <div class="section-title">
+            <h2>What Students & Educators Say</h2>
+            <p>Testimonials from those whose lives have been transformed</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    "Dr. Bhoomannavar's teaching methods transformed my understanding of pedagogy. 
+                    His practical insights and motivational approach made B.Ed truly enriching."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">PS</div>
+                    <div class="author-info">
+                        <h4>Priya Sharma</h4>
+                        <p>B.Ed Student</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    "The workshops conducted by Dr. Bhoomannavar are incredibly insightful. 
+                    His expertise in ICT integration has revolutionized my classroom teaching."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">RK</div>
+                    <div class="author-info">
+                        <h4>Rajesh Kumar</h4>
+                        <p>High School Teacher</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    "His YouTube channel is a treasure trove of educational content. The clarity 
+                    and depth of explanation make complex concepts easy to understand."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AM</div>
+                    <div class="author-info">
+                        <h4>Anita Mehta</h4>
+                        <p>Aspiring Educator</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact scroll-reveal" id="contact">
+        <div class="contact-container">
+            <h2>Connect & Collaborate</h2>
+            <p>
+                Join thousands of educators and students in the journey of educational excellence. 
+                Subscribe to the YouTube channel for regular updates, motivational content, and 
+                comprehensive educational resources. Let's build a brighter future through education together!
+            </p>
+            <a href="https://www.youtube.com/@dr.shiddappabhoomannavar1711" target="_blank" class="btn btn-primary">
+                🔔 Subscribe on YouTube
+            </a>
+            <div class="social-links">
+                <a href="https://www.youtube.com/@dr.shiddappabhoomannavar1711" target="_blank" class="social-link" title="YouTube">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                </a>
+                <a href="mailto:dr.bhoomannavar@education.com" class="social-link" title="Email">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </a>
+                <a href="https://scholar9.com/profile/shiddappa-bhoomannavar-S9-082023-1600161" target="_blank" class="social-link" title="Research Profile">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Dr. Shiddappa Bhoomannavar. All rights reserved. | Dedicated to advancing education through innovation, research, and inspiration.</p>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        if (mobileMenuToggle) {
+            mobileMenuToggle.addEventListener('click', () => {
+                mobileMenuToggle.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            // Close menu when clicking on a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenuToggle.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!mobileMenuToggle.contains(e.target) && !navLinks.contains(e.target)) {
+                    mobileMenuToggle.classList.remove('active');
+                    navLinks.classList.remove('active');
+                }
+            });
+        }
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Video Card Click
+        document.querySelectorAll('.video-card').forEach(card => {
+            card.addEventListener('click', () => {
+                window.open('https://www.youtube.com/@dr.shiddappabhoomannavar1711', '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
